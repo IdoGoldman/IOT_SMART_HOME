@@ -26,8 +26,8 @@ BROKER = os.getenv("MQTT_BROKER", "broker.hivemq.com")
 PORT = int(os.getenv("MQTT_PORT", "1883"))
 
 SIGNATURE = "IG"  # Ido Goldman
-CLIENT_ID = f"IoT_{SIGNATURE}_HO3_7741"   # fixed ID - required for persistent (clean_session=False) sessions
-SENSOR_TOPIC = f"iot/home_{SIGNATURE}/sensor_7741"
+CLIENT_ID = f"IoT_{SIGNATURE}_HO3_7970"   # fixed ID - required for persistent (clean_session=False) sessions
+SENSOR_TOPIC = f"iot/home_{SIGNATURE}/sensor_7970"
 TEST_TOPIC = f"iot/home_{SIGNATURE}/test"
 STATUS_TOPIC = f"iot/home_{SIGNATURE}/status"
 RETAIN_MESSAGE = f"Hello, I am Ido Goldman. Client ID: {CLIENT_ID}"
