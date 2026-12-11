@@ -36,3 +36,7 @@ Two sources (and two transports: `--transport mqtt` (default, port 1883, support
 | ![](screenshots/devices.jpg) | ![](screenshots/alarm_rule_detail.jpg) | ![](screenshots/device_attributes.jpg) |
 
 > The token is a device credential: never commit it. Use only the `TB_TOKEN` environment variable.
+
+End-to-end run (DHT -> Monitor GUI -> RELAY -> bridge -> ThingsBoard Cloud):
+
+![Terminal](screenshots/terminal_bridge.png)
