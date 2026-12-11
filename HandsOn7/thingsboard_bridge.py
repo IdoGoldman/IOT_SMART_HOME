@@ -27,6 +27,7 @@ import random
 import re
 import sys
 import time
+import urllib.request
 from datetime import datetime
 
 import paho.mqtt.client as mqtt
@@ -56,7 +57,9 @@ def ts():
 
 
 class ThingsBoardBridge:
-    def __init__(self, token: str, source: str, interval: float):
+    def __init__(self, token: str, source: str, interval: float, transport: str = "mqtt"):
+        self.token = token
+        self.transport = transport
         self.source = source
         self.interval = interval
         self.relay = 0
@@ -94,9 +97,20 @@ class ThingsBoardBridge:
         response = {"relay": bool(self.relay)}
         client.publish(f"v1/devices/me/rpc/response/{request_id}", json.dumps(response), qos=1)
 
+    def http_post(self, kind: str, data: dict):
+        """ThingsBoard HTTP device API (for networks where MQTT port 1883 is blocked)."""
+        url = f"https://{TB_HOST}/api/v1/{self.token}/{kind}"
+        req = urllib.request.Request(url, data=json.dumps(data).encode(), method="POST",
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return resp.status
+
     def push(self, data: dict):
         data = {**data, "relay": self.relay}
-        self.tb.publish(TELEMETRY, json.dumps(data), qos=1)
+        if self.transport == "http":
+            self.http_post("telemetry", data)
+        else:
+            self.tb.publish(TELEMETRY, json.dumps(data), qos=1)
         self.sent += 1
         alarm = "  <-- above 30 °C" if data.get("temperature", 0) > 30 else ""
         print(f"[{ts()}] telemetry #{self.sent:<4} -> {json.dumps(data)}{alarm}")
@@ -138,11 +152,17 @@ class ThingsBoardBridge:
                 "humidity": round(60 - heat + random.uniform(-2, 2), 1)}
 
     def run(self):
-        self.tb.connect(TB_HOST, TB_PORT, keepalive=60)
-        self.tb.loop_start()
+        if self.transport == "http":
+            status = self.http_post("attributes", CLIENT_ATTRIBUTES)
+            print(f"[{ts()}] ThingsBoard HTTP API https://{TB_HOST} - attributes sent ({status})")
+            print(f"[{ts()}] attributes -> {json.dumps(CLIENT_ATTRIBUTES, ensure_ascii=False)}")
+        else:
+            self.tb.connect(TB_HOST, TB_PORT, keepalive=60)
+            self.tb.loop_start()
         try:
-            self.home.connect(broker_ip, int(broker_port), keepalive=60)
-            self.home.loop_start()
+            if self.source == "bridge" or self.transport == "mqtt":  # needed for bridging / RPC -> relay
+                self.home.connect(broker_ip, int(broker_port), keepalive=60)
+                self.home.loop_start()
         except OSError as e:
             if self.source == "bridge":
                 raise
@@ -166,8 +186,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Push Smart Home data to ThingsBoard")
     parser.add_argument("--source", choices=["bridge", "simulate"], default="bridge")
     parser.add_argument("--interval", type=float, default=5.0, help="seconds between simulated readings")
+    parser.add_argument("--transport", choices=["mqtt", "http"], default="mqtt",
+                        help="mqtt (port 1883, supports RPC) or http (HTTPS device API)")
     parser.add_argument("--token", default=os.getenv("TB_TOKEN"), help="device access token (or set TB_TOKEN)")
     args = parser.parse_args()
     if not args.token:
         sys.exit("Missing ThingsBoard access token: set TB_TOKEN or pass --token")
-    ThingsBoardBridge(args.token, args.source, args.interval).run()
+    ThingsBoardBridge(args.token, args.source, args.interval, args.transport).run()
