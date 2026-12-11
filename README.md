@@ -43,7 +43,7 @@ All scripts use the public HiveMQ broker by default. To use another broker (a lo
 MQTT_BROKER=localhost python HandsOn4/test1_dht_collector.py
 ```
 
-Topics are kept under a personal namespace (`pr/home/IG_7741/...`), configured in `mqtt_init.py`
+Topics are kept under a personal namespace (`pr/home/IG_7970/...`), configured in `mqtt_init.py`
 (`HOME_ID`), so they don't clash with other students on the public broker.
 
 ## Notes

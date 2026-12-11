@@ -1,17 +1,17 @@
 $ python handson3_client.py --test 4 --seconds 5
 ===== TEST 4 =====
-Client IoT_IG_HO3_7741: clean_session=False, pub QoS=1, sub QoS=1
+Client IoT_IG_HO3_7970: clean_session=False, pub QoS=1, sub QoS=1
 Connected to localhost. session_present=False
-Subscribed to iot/home_IG/sensor_7741 (QoS 1)
-<- iot/home_IG/sensor_7741 | QoS 1 | retained=False | temp=23.5 (sent from web client)
--> iot/home_IG/test (retained, QoS 1): Hello, I am Ido Goldman. Client ID: IoT_IG_HO3_7741
+Subscribed to iot/home_IG/sensor_7970 (QoS 1)
+<- iot/home_IG/sensor_7970 | QoS 1 | retained=False | temp=23.5 (sent from web client)
+-> iot/home_IG/test (retained, QoS 1): Hello, I am Ido Goldman. Client ID: IoT_IG_HO3_7970
 Disconnected (Normal disconnection)
 
 $ python handson3_client.py --test 4 --seconds 3 --crash
 ===== TEST 4 =====
-Client IoT_IG_HO3_7741: clean_session=False, pub QoS=1, sub QoS=1
+Client IoT_IG_HO3_7970: clean_session=False, pub QoS=1, sub QoS=1
 Connected to localhost. session_present=True
-Subscribed to iot/home_IG/sensor_7741 (QoS 1)
-<- iot/home_IG/sensor_7741 | QoS 1 | retained=False | temp=24.1 (sent while client was OFFLINE)
--> iot/home_IG/test (retained, QoS 1): Hello, I am Ido Goldman. Client ID: IoT_IG_HO3_7741
+Subscribed to iot/home_IG/sensor_7970 (QoS 1)
+<- iot/home_IG/sensor_7970 | QoS 1 | retained=False | temp=24.1 (sent while client was OFFLINE)
+-> iot/home_IG/test (retained, QoS 1): Hello, I am Ido Goldman. Client ID: IoT_IG_HO3_7970
 Simulating a crash (no DISCONNECT packet)...

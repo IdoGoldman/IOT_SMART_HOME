@@ -1,8 +1,8 @@
-iot/home_IG/status IoT_IG_HO3_7741 online
-iot/home_IG/sensor_7741 temp=23.5 (sent from web client)
-iot/home_IG/test Hello, I am Ido Goldman. Client ID: IoT_IG_HO3_7741
-iot/home_IG/status IoT_IG_HO3_7741 offline (clean disconnect)
-iot/home_IG/sensor_7741 temp=24.1 (sent while client was OFFLINE)
-iot/home_IG/status IoT_IG_HO3_7741 online
-iot/home_IG/test Hello, I am Ido Goldman. Client ID: IoT_IG_HO3_7741
-iot/home_IG/status IoT_IG_HO3_7741 went offline unexpectedly (Last Will)
+iot/home_IG/status IoT_IG_HO3_7970 online
+iot/home_IG/sensor_7970 temp=23.5 (sent from web client)
+iot/home_IG/test Hello, I am Ido Goldman. Client ID: IoT_IG_HO3_7970
+iot/home_IG/status IoT_IG_HO3_7970 offline (clean disconnect)
+iot/home_IG/status IoT_IG_HO3_7970 online
+iot/home_IG/sensor_7970 temp=24.1 (sent while client was OFFLINE)
+iot/home_IG/test Hello, I am Ido Goldman. Client ID: IoT_IG_HO3_7970
+iot/home_IG/status IoT_IG_HO3_7970 went offline unexpectedly (Last Will)
