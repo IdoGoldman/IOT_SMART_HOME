@@ -28,7 +28,7 @@ pub_topic = _profile["prefix"] + "test"
 
 # ---- Personal namespace (keeps my topics separate from other students on the public broker)
 STUDENT_TAG = "IG"                 # Ido Goldman
-HOME_ID = os.getenv("HOME_ID", "IG_7741")
+HOME_ID = os.getenv("HOME_ID", "IG_7970")
 BASE = f"pr/home/{HOME_ID}"
 
 DHT_TOPIC = f"{BASE}/dht/sts"      # DHT emulator publishes "Temperature: x Humidity: y"
